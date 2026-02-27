@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBusiness - Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1e3a5f;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .lang-switch {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .lang-switch:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%);
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        header .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #1e3a5f;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #3d7ab5;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #2d5a87;
+            margin: 24px 0 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #4a5568;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: #f7fafc;
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid #3d7ab5;
+        }
+
+        .feature-card .icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Guide Steps */
+        .guide-steps {
+            counter-reset: step;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 24px;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: #3d7ab5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            margin-top: 0;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: #f7fafc;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #1e3a5f;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 300;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 24px 20px;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Privacy */
+        .privacy-highlight {
+            background: #e6f4ea;
+            border-left: 4px solid #34a853;
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 24px 0;
+        }
+
+        .privacy-highlight h3 {
+            color: #1e7e34;
+            margin-top: 0;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .contact-card {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .contact-card .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-card a {
+            color: #3d7ab5;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3a5f;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 24px;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .step {
+                padding-left: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="logo">💼 MyBusiness</a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#guide">Guide</a>
+                <a href="#faq">FAQ</a>
+                <a href="#privacy">Privacy</a>
+            </div>
+            <a href="../fr/" class="lang-switch">🇫🇷 Français</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>💼 MyBusiness</h1>
+        <p class="tagline">Manage your business finances with ease</p>
+        <div class="badges">
+            <span class="badge">📱 iOS</span>
+            <span class="badge">💻 macOS</span>
+            <span class="badge">☁️ iCloud Sync</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Introduction -->
+        <section id="introduction">
+            <h2>Overview</h2>
+            <p>
+                <strong>MyBusiness</strong> is an iOS and macOS application designed for entrepreneurs and small business owners.
+                It helps you efficiently manage your business finances, track income and expenses,
+                and prepare your tax returns with full support for Canadian GST and Quebec QST.
+            </p>
+            <p>
+                All your data syncs automatically via iCloud across your Apple devices,
+                while remaining completely private and secure.
+            </p>
+        </section>
+
+        <!-- Features -->
+        <section id="features">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">🏢</div>
+                    <h3>Multi-Business</h3>
+                    <p>Manage multiple businesses from a single app with separate data for each one.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💰</div>
+                    <h3>Revenue Tracking</h3>
+                    <p>Record your income by client with their GST numbers for complete traceability.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Expense Management</h3>
+                    <p>Categorize expenses with different frequencies (daily, weekly, monthly, yearly).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🧾</div>
+                    <h3>Tax Deductions</h3>
+                    <p>Set the deductible percentage for each expense and automatically calculate your deductions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🍁</div>
+                    <h3>GST/QST</h3>
+                    <p>Manage federal (GST) and provincial (QST) taxes with supplier number tracking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👥</div>
+                    <h3>Shareholders</h3>
+                    <p>Record your company's shareholders with their ownership percentages.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📈</div>
+                    <h3>Financial Analytics</h3>
+                    <p>View your profits, expense-to-revenue ratios, and compare performance year by year.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📋</div>
+                    <h3>Expense Sheet</h3>
+                    <p>Generate detailed reports of your annualized expenses and deductible amounts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">☁️</div>
+                    <h3>iCloud Sync</h3>
+                    <p>Your data syncs automatically across all your Apple devices.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔒</div>
+                    <h3>Private Data</h3>
+                    <p>All your data stays private in your personal iCloud account.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🖥️</div>
+                    <h3>iOS and macOS</h3>
+                    <p>Use the app on your iPhone, iPad, or Mac with an optimized interface.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🇨🇦</div>
+                    <h3>Built for Canada</h3>
+                    <p>Full support for Canadian and Quebec tax system (GST/QST).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide -->
+        <section id="guide">
+            <h2>Getting Started</h2>
+
+            <div class="guide-steps">
+                <div class="step">
+                    <h3>Download the App</h3>
+                    <p>Install MyBusiness from the App Store on your iPhone, iPad, or Mac.</p>
+                </div>
+                <div class="step">
+                    <h3>Create Your First Business</h3>
+                    <p>Tap "+" to add a business. Enter the name, business number, and your GST and QST numbers.</p>
+                </div>
+                <div class="step">
+                    <h3>Add Your Shareholders</h3>
+                    <p>In the business details, go to "Shareholders" and add owners with their ownership percentages.</p>
+                </div>
+                <div class="step">
+                    <h3>Record Your Revenue</h3>
+                    <p>For each payment received, add a revenue entry with the client name, their GST number, and the amount.</p>
+                </div>
+                <div class="step">
+                    <h3>Track Your Expenses</h3>
+                    <p>Add your expenses specifying the frequency (one-time, monthly, etc.) and the deductible percentage for taxes.</p>
+                </div>
+                <div class="step">
+                    <h3>View Your Analytics</h3>
+                    <p>Access the "Financial Summary" to see your profits, ratios, and yearly comparisons.</p>
+                </div>
+            </div>
+
+            <h3>Expense Frequency Types</h3>
+            <p>MyBusiness automatically calculates the annualized amount of your expenses based on their frequency:</p>
+            <ul style="margin-left: 24px; margin-bottom: 16px;">
+                <li><strong>One-time</strong> - Single expense</li>
+                <li><strong>Daily</strong> - Multiplied by 365</li>
+                <li><strong>Weekly</strong> - Multiplied by 52</li>
+                <li><strong>Bi-weekly</strong> - Multiplied by 26</li>
+                <li><strong>Monthly</strong> - Multiplied by 12</li>
+                <li><strong>Quarterly</strong> - Multiplied by 4</li>
+                <li><strong>Yearly</strong> - Amount as-is</li>
+            </ul>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">How much does MyBusiness cost?</div>
+                <div class="faq-answer">
+                    <p>MyBusiness is available for a one-time purchase of $1.99 CAD. No subscription required.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Is my data secure?</div>
+                <div class="faq-answer">
+                    <p>Yes, all your data is stored privately in your personal iCloud account. We have no access to your financial information.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I use the app without iCloud?</div>
+                <div class="faq-answer">
+                    <p>Yes, the app works in local mode. However, syncing between devices requires an iCloud account.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Does the app work on Mac?</div>
+                <div class="faq-answer">
+                    <p>Yes, MyBusiness is available on iOS (iPhone, iPad) and macOS with an interface adapted to each platform.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How do tax deductions work?</div>
+                <div class="faq-answer">
+                    <p>For each expense, you can set a deductible percentage (0-100%). The app automatically calculates your deductible amounts and taxable income.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I manage multiple businesses?</div>
+                <div class="faq-answer">
+                    <p>Yes, you can create as many businesses as needed. Each business has its own revenues, expenses, shareholders, and tax data.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Does the app generate tax reports?</div>
+                <div class="faq-answer">
+                    <p>The app provides a comprehensive financial summary and detailed expense sheet with annualized and deductible amounts, useful for preparing your tax returns.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How does GST/QST tracking work?</div>
+                <div class="faq-answer">
+                    <p>You can record taxes paid to your suppliers (federal GST and provincial QST) with their tax numbers to facilitate your input tax credit claims.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy -->
+        <section id="privacy">
+            <h2>Privacy Policy</h2>
+
+            <div class="privacy-highlight">
+                <h3>We collect NO personal data</h3>
+                <p>MyBusiness is designed with privacy as a priority. All your financial data stays on your devices and in your private iCloud account.</p>
+            </div>
+
+            <h3>What we DON'T do:</h3>
+            <ul style="margin-left: 24px; margin-bottom: 16px;">
+                <li>We don't collect any personal information</li>
+                <li>We don't have access to your financial data</li>
+                <li>We don't use any third-party analytics tools</li>
+                <li>We don't share any data with third parties</li>
+                <li>We don't display any advertising</li>
+            </ul>
+
+            <h3>Data Storage</h3>
+            <p>
+                Your data is stored locally on your device and synced via your personal iCloud account.
+                Apple manages iCloud synchronization according to its own privacy policy.
+            </p>
+        </section>
+
+        <!-- Support -->
+        <section id="support">
+            <h2>Support & Contact</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="icon">💬</div>
+                    <p>Support</p>
+                    <a href="mailto:support@josblais.com">support@josblais.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">💡</div>
+                    <p>Suggestions</p>
+                    <a href="mailto:feedback@josblais.com">feedback@josblais.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">🐛</div>
+                    <p>Report a Bug</p>
+                    <a href="mailto:bugs@josblais.com">bugs@josblais.com</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MyBusiness. All rights reserved. | <a href="../fr/">Français</a></p>
+    </footer>
+
+    <script>
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
