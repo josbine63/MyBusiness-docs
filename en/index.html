@@ -309,6 +309,113 @@
                 padding-left: 50px;
             }
         }
+
+        /* Défilement doux vers les articles et sections */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Laisse la place à la barre de navigation collante */
+        section[id],
+        .guide-article {
+            scroll-margin-top: 90px;
+        }
+
+        /* Bandeau de la suite MyApps, au début de la page */
+        .suite-banner {
+            display: flex;
+            width: fit-content;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 18px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.9rem;
+        }
+
+        .suite-banner a {
+            color: white;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Cartes cliquables : elles mènent à l'article du guide correspondant */
+        a.feature-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        a.feature-card:hover,
+        a.feature-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        a.feature-card:hover h3,
+        a.feature-card:focus-visible h3 {
+            color: #3d7ab5;
+        }
+
+        a.feature-card:focus-visible {
+            outline: 2px solid #3d7ab5;
+            outline-offset: 2px;
+        }
+
+        /* Articles du guide des fonctionnalités */
+        .guide-articles {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .guide-article {
+            background: #f7fafc;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .guide-article h3 {
+            margin-top: 0;
+        }
+
+        .guide-article ul,
+        .guide-article ol {
+            margin: 0 0 16px 24px;
+            color: #4a5568;
+        }
+
+        .guide-article li {
+            margin-bottom: 6px;
+        }
+
+        .guide-article a {
+            color: #3d7ab5;
+        }
+
+        .guide-article > :last-child {
+            margin-bottom: 0;
+        }
+
+        /* Article atteint depuis une carte : brève mise en évidence */
+        .guide-article:target {
+            animation: guide-highlight 1.6s ease-out;
+        }
+
+        @keyframes guide-highlight {
+            from { box-shadow: 0 0 0 3px #3d7ab5; }
+            to { box-shadow: none; }
+        }
     </style>
 </head>
 <body>
@@ -317,6 +424,7 @@
             <a href="#" class="logo"><img src="../app-icon.png" alt="" style="width: 28px; height: 28px; border-radius: 6px; vertical-align: middle; margin-right: 8px;">MyBusiness</a>
             <div class="nav-links">
                 <a href="#features">Features</a>
+                <a href="#feature-guide">Feature Guide</a>
                 <a href="#guide">Guide</a>
                 <a href="#faq">FAQ</a>
                 <a href="#privacy">Privacy</a>
@@ -326,6 +434,7 @@
     </nav>
 
     <header>
+        <p class="suite-banner"><span>MyBusiness is part of the <strong>MyApps</strong> suite.</span> <a href="https://josbine63.github.io/MyApps-docs/">See the documentation for all MyApps apps →</a></p>
         <img src="../app-icon.png" alt="MyBusiness" style="width: 100px; height: 100px; border-radius: 20px; margin-bottom: 16px;">
         <h1>MyBusiness</h1>
         <p class="tagline">Manage your business finances with ease</p>
@@ -355,66 +464,149 @@
         <section id="features">
             <h2>Features</h2>
             <div class="features-grid">
-                <div class="feature-card">
+                <a class="feature-card" href="#businesses">
                     <div class="icon">🏢</div>
                     <h3>Multi-Business</h3>
                     <p>Manage multiple businesses from a single app with separate data for each one.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#revenue">
                     <div class="icon">💰</div>
                     <h3>Revenue Tracking</h3>
                     <p>Record your income by client with their GST numbers for complete traceability.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#expenses">
                     <div class="icon">📊</div>
                     <h3>Expense Management</h3>
                     <p>Categorize expenses with different frequencies (daily, weekly, monthly, yearly).</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#tax-deductions">
                     <div class="icon">🧾</div>
                     <h3>Tax Deductions</h3>
                     <p>Set the deductible percentage for each expense and automatically calculate your deductions.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#gst-qst">
                     <div class="icon">🍁</div>
                     <h3>GST/QST</h3>
                     <p>Manage federal (GST) and provincial (QST) taxes with supplier number tracking.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#shareholders">
                     <div class="icon">👥</div>
                     <h3>Shareholders</h3>
                     <p>Record your company's shareholders with their ownership percentages.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#financial-summary">
                     <div class="icon">📈</div>
                     <h3>Financial Analytics</h3>
                     <p>View your profits, expense-to-revenue ratios, and compare performance year by year.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#expense-sheet">
                     <div class="icon">📋</div>
                     <h3>Expense Sheet</h3>
                     <p>Generate detailed reports of your annualized expenses and deductible amounts.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#icloud">
                     <div class="icon">☁️</div>
                     <h3>iCloud Sync</h3>
                     <p>Your data syncs automatically across all your Apple devices.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#privacy">
                     <div class="icon">🔒</div>
                     <h3>Private Data</h3>
                     <p>All your data stays private in your personal iCloud account.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#icloud">
                     <div class="icon">🖥️</div>
                     <h3>iOS and macOS</h3>
                     <p>Use the app on your iPhone, iPad, or Mac with an optimized interface.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#gst-qst">
                     <div class="icon">🇨🇦</div>
                     <h3>Built for Canada</h3>
                     <p>Full support for Canadian and Quebec tax system (GST/QST).</p>
-                </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Guide des fonctionnalités : un article par carte -->
+        <section id="feature-guide">
+            <h2>Feature Guide</h2>
+            <p>Tap a feature card to jump straight to its article.</p>
+            <div class="guide-articles">
+
+                <article class="guide-article" id="businesses">
+                    <h3>🏢 Businesses</h3>
+                    <p>Tap <strong>+</strong> in the list to add a business: name, company number, federal tax number (GST) and provincial tax number (QST). The company number is a unique key: it can't be changed afterwards.</p>
+                    <p>The business screen shows its information and tax numbers, then the <strong>Finances</strong> section: <a href="#revenue">Revenue</a>, <a href="#expenses">Expenses</a>, <a href="#shareholders">Shareholders</a>, <a href="#gst-qst">GST and QST</a>, <a href="#financial-summary">Financial Summary</a> and <a href="#expense-sheet">Expense Sheet</a>, each with its number of entries. The <strong>Edit</strong> button changes the information. Each business has its own data.</p>
+                </article>
+
+                <article class="guide-article" id="revenue">
+                    <h3>💰 Revenue</h3>
+                    <p>In the business screen, tap <strong>Revenue</strong>, then <strong>Add</strong>:</p>
+                    <ul>
+                        <li><strong>Client</strong> - Company name and its GST number</li>
+                        <li><strong>Details</strong> - Date and amount</li>
+                    </ul>
+                    <p>The list shows each revenue entry with the client's GST number, and the <strong>total revenue</strong>.</p>
+                </article>
+
+                <article class="guide-article" id="expenses">
+                    <h3>📊 Expenses</h3>
+                    <p>In the business screen, tap <strong>Expenses</strong>, then <strong>Add</strong>:</p>
+                    <ul>
+                        <li><strong>Expense details</strong> - Description, amount and date</li>
+                        <li><strong>Recurrence</strong> - Frequency: once, daily, weekly, every two weeks, monthly, quarterly or yearly</li>
+                        <li><strong>Deductibility</strong> - Deductible percentage (see <a href="#tax-deductions">Tax deductions</a>)</li>
+                    </ul>
+                    <p>The list shows <strong>total expenses</strong> and <strong>total deductible</strong>. The frequency is used to calculate the annualized amount (see <a href="#guide">frequency types</a>).</p>
+                </article>
+
+                <article class="guide-article" id="tax-deductions">
+                    <h3>🧾 Tax Deductions</h3>
+                    <p>Each expense has a <strong>deductible percentage</strong> (100&nbsp;% by default). The form shows the calculated <strong>deductible amount</strong>: amount × percentage.</p>
+                    <p>In the <a href="#financial-summary">Financial Summary</a>, the <strong>After tax deductions</strong> section shows the annualized deductible expenses and the <strong>taxable income</strong>.</p>
+                </article>
+
+                <article class="guide-article" id="gst-qst">
+                    <h3>🍁 GST and QST</h3>
+                    <p>In the business screen, <strong>GST (Federal)</strong> and <strong>QST (Provincial)</strong> group the taxes paid to your suppliers. For each entry:</p>
+                    <ul>
+                        <li><strong>Supplier</strong> - Company name and its GST or QST number</li>
+                        <li><strong>Details</strong> - Date and tax amount</li>
+                    </ul>
+                    <p>Each list shows the total paid, useful to claim your input tax credits. Your business's own GST and QST numbers appear on its screen.</p>
+                </article>
+
+                <article class="guide-article" id="shareholders">
+                    <h3>👥 Shareholders</h3>
+                    <p>In the business screen, tap <strong>Shareholders</strong>, then <strong>Add</strong>: first name, last name and ownership percentage. The list shows the <strong>total ownership</strong>.</p>
+                </article>
+
+                <article class="guide-article" id="financial-summary">
+                    <h3>📈 Financial Summary</h3>
+                    <p>Choose a year or <strong>All years</strong>:</p>
+                    <ul>
+                        <li><strong>Financial summary</strong> - Total revenue, annual expenses and net profit</li>
+                        <li><strong>After tax deductions</strong> - Deductible expenses and taxable income</li>
+                        <li><strong>Statistics</strong> - Number of revenue and expense entries, expense/revenue ratio (in red above 100&nbsp;%)</li>
+                        <li><strong>Year-over-year comparison</strong> - Revenue, expenses and profit for each year</li>
+                    </ul>
+                </article>
+
+                <article class="guide-article" id="expense-sheet">
+                    <h3>📋 Expense Sheet</h3>
+                    <p>Choose a year or <strong>All years</strong>:</p>
+                    <ul>
+                        <li><strong>Summary</strong> - Total annual expenses, annual deductible amount, non-deductible amount and number of expenses</li>
+                        <li><strong>By frequency</strong> - Annualized amounts for each frequency</li>
+                        <li><strong>Expense details</strong> - Each expense with its annualized amount and deductible percentage</li>
+                    </ul>
+                </article>
+
+                <article class="guide-article" id="icloud">
+                    <h3>☁️ iCloud Sync and Devices</h3>
+                    <p>MyBusiness runs on iPhone, iPad and Mac. Your data is stored in your private iCloud account and syncs automatically between your devices signed in to the same Apple Account. Without iCloud, the app works on a single device.</p>
+                    <p>See also the <a href="#privacy">privacy policy</a>.</p>
+                </article>
             </div>
         </section>
 

@@ -309,6 +309,113 @@
                 padding-left: 50px;
             }
         }
+
+        /* Défilement doux vers les articles et sections */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Laisse la place à la barre de navigation collante */
+        section[id],
+        .guide-article {
+            scroll-margin-top: 90px;
+        }
+
+        /* Bandeau de la suite MyApps, au début de la page */
+        .suite-banner {
+            display: flex;
+            width: fit-content;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 18px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.9rem;
+        }
+
+        .suite-banner a {
+            color: white;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Cartes cliquables : elles mènent à l'article du guide correspondant */
+        a.feature-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        a.feature-card:hover,
+        a.feature-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        a.feature-card:hover h3,
+        a.feature-card:focus-visible h3 {
+            color: #3d7ab5;
+        }
+
+        a.feature-card:focus-visible {
+            outline: 2px solid #3d7ab5;
+            outline-offset: 2px;
+        }
+
+        /* Articles du guide des fonctionnalités */
+        .guide-articles {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .guide-article {
+            background: #f7fafc;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .guide-article h3 {
+            margin-top: 0;
+        }
+
+        .guide-article ul,
+        .guide-article ol {
+            margin: 0 0 16px 24px;
+            color: #4a5568;
+        }
+
+        .guide-article li {
+            margin-bottom: 6px;
+        }
+
+        .guide-article a {
+            color: #3d7ab5;
+        }
+
+        .guide-article > :last-child {
+            margin-bottom: 0;
+        }
+
+        /* Article atteint depuis une carte : brève mise en évidence */
+        .guide-article:target {
+            animation: guide-highlight 1.6s ease-out;
+        }
+
+        @keyframes guide-highlight {
+            from { box-shadow: 0 0 0 3px #3d7ab5; }
+            to { box-shadow: none; }
+        }
     </style>
 </head>
 <body>
@@ -317,6 +424,7 @@
             <a href="#" class="logo"><img src="../app-icon.png" alt="" style="width: 28px; height: 28px; border-radius: 6px; vertical-align: middle; margin-right: 8px;">MyBusiness</a>
             <div class="nav-links">
                 <a href="#fonctionnalites">Fonctionnalités</a>
+                <a href="#guide-fonctionnalites">Guide des fonctionnalités</a>
                 <a href="#guide">Guide</a>
                 <a href="#faq">FAQ</a>
                 <a href="#confidentialite">Confidentialité</a>
@@ -326,6 +434,7 @@
     </nav>
 
     <header>
+        <p class="suite-banner"><span>MyBusiness fait partie de la suite <strong>MyApps</strong>.</span> <a href="https://josbine63.github.io/MyApps-docs/">Voir la documentation de toutes les apps MyApps →</a></p>
         <img src="../app-icon.png" alt="MyBusiness" style="width: 100px; height: 100px; border-radius: 20px; margin-bottom: 16px;">
         <h1>MyBusiness</h1>
         <p class="tagline">Gérez les finances de votre entreprise en toute simplicité</p>
@@ -355,66 +464,149 @@
         <section id="fonctionnalites">
             <h2>Fonctionnalités</h2>
             <div class="features-grid">
-                <div class="feature-card">
+                <a class="feature-card" href="#entreprises">
                     <div class="icon">🏢</div>
                     <h3>Multi-entreprises</h3>
                     <p>Gérez plusieurs entreprises depuis une seule application avec des données séparées pour chacune.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#revenus">
                     <div class="icon">💰</div>
                     <h3>Suivi des revenus</h3>
                     <p>Enregistrez vos revenus par client avec leurs numéros de TPS pour une traçabilité complète.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#depenses">
                     <div class="icon">📊</div>
                     <h3>Gestion des dépenses</h3>
                     <p>Catégorisez vos dépenses avec différentes fréquences (quotidien, hebdomadaire, mensuel, annuel).</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#deductions">
                     <div class="icon">🧾</div>
                     <h3>Déductions fiscales</h3>
                     <p>Définissez le pourcentage déductible de chaque dépense et calculez automatiquement vos déductions.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#tps-tvq">
                     <div class="icon">🍁</div>
                     <h3>TPS/TVQ</h3>
                     <p>Gérez vos taxes fédérales (TPS) et provinciales (TVQ) avec suivi des numéros de fournisseurs.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#actionnaires">
                     <div class="icon">👥</div>
                     <h3>Actionnaires</h3>
                     <p>Enregistrez les actionnaires de votre entreprise avec leurs pourcentages de propriété.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#sommaire-financier">
                     <div class="icon">📈</div>
                     <h3>Analyses financières</h3>
                     <p>Visualisez vos profits, ratios dépenses/revenus et comparez vos performances année par année.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#feuille-depenses">
                     <div class="icon">📋</div>
                     <h3>Feuille de dépenses</h3>
                     <p>Générez des rapports détaillés de vos dépenses annualisées et montants déductibles.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#icloud">
                     <div class="icon">☁️</div>
                     <h3>Synchronisation iCloud</h3>
                     <p>Vos données se synchronisent automatiquement entre tous vos appareils Apple.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#confidentialite">
                     <div class="icon">🔒</div>
                     <h3>Données privées</h3>
                     <p>Toutes vos données restent privées sur votre compte iCloud personnel.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#icloud">
                     <div class="icon">🖥️</div>
                     <h3>iOS et macOS</h3>
                     <p>Utilisez l'application sur votre iPhone, iPad ou Mac avec une interface optimisée.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+                <a class="feature-card" href="#tps-tvq">
                     <div class="icon">🇨🇦</div>
                     <h3>Conçu pour le Québec</h3>
                     <p>Interface en français et support complet du système fiscal québécois.</p>
-                </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Guide des fonctionnalités : un article par carte -->
+        <section id="guide-fonctionnalites">
+            <h2>Guide des fonctionnalités</h2>
+            <p>Touchez une carte de fonctionnalité pour arriver directement à son article.</p>
+            <div class="guide-articles">
+
+                <article class="guide-article" id="entreprises">
+                    <h3>🏢 Entreprises</h3>
+                    <p>Touchez <strong>+</strong> dans la liste pour ajouter une entreprise: nom, numéro de compagnie, numéro de taxe fédérale (TPS) et numéro de taxe provinciale (TVQ). Le numéro de compagnie sert de clé unique: il ne peut plus être modifié ensuite.</p>
+                    <p>La fiche de l'entreprise affiche ses informations et ses numéros de taxes, puis la section <strong>Finances</strong>: <a href="#revenus">Revenus</a>, <a href="#depenses">Dépenses</a>, <a href="#actionnaires">Actionnaires</a>, <a href="#tps-tvq">TPS et TVQ</a>, <a href="#sommaire-financier">Sommaire financier</a> et <a href="#feuille-depenses">Feuille de dépenses</a>, chacun avec son nombre d'entrées. Le bouton <strong>Modifier</strong> change les informations. Chaque entreprise a ses propres données.</p>
+                </article>
+
+                <article class="guide-article" id="revenus">
+                    <h3>💰 Revenus</h3>
+                    <p>Dans la fiche de l'entreprise, touchez <strong>Revenus</strong>, puis <strong>Ajouter</strong>:</p>
+                    <ul>
+                        <li><strong>Client</strong> - Nom de la compagnie et son numéro de TPS</li>
+                        <li><strong>Détails</strong> - Date et montant</li>
+                    </ul>
+                    <p>La liste affiche chaque revenu avec le numéro de TPS du client, et le <strong>total des revenus</strong>.</p>
+                </article>
+
+                <article class="guide-article" id="depenses">
+                    <h3>📊 Dépenses</h3>
+                    <p>Dans la fiche de l'entreprise, touchez <strong>Dépenses</strong>, puis <strong>Ajouter</strong>:</p>
+                    <ul>
+                        <li><strong>Détails de la dépense</strong> - Description, montant et date</li>
+                        <li><strong>Récurrence</strong> - Fréquence: une fois, quotidien, hebdomadaire, aux deux semaines, mensuel, trimestriel ou annuel</li>
+                        <li><strong>Déductibilité</strong> - Pourcentage déductible (voir <a href="#deductions">Déductions fiscales</a>)</li>
+                    </ul>
+                    <p>La liste affiche le <strong>total des dépenses</strong> et le <strong>total déductible</strong>. La fréquence sert à calculer le montant annualisé (voir <a href="#guide">les types de fréquences</a>).</p>
+                </article>
+
+                <article class="guide-article" id="deductions">
+                    <h3>🧾 Déductions fiscales</h3>
+                    <p>Chaque dépense a un <strong>pourcentage déductible</strong> (100&nbsp;% par défaut). Le formulaire affiche le <strong>montant déductible</strong> calculé: montant × pourcentage.</p>
+                    <p>Dans le <a href="#sommaire-financier">Sommaire financier</a>, la section <strong>Après déductions fiscales</strong> donne les dépenses déductibles annualisées et le <strong>revenu imposable</strong>.</p>
+                </article>
+
+                <article class="guide-article" id="tps-tvq">
+                    <h3>🍁 TPS et TVQ</h3>
+                    <p>Dans la fiche de l'entreprise, <strong>TPS (Fédérale)</strong> et <strong>TVQ (Provinciale)</strong> regroupent les taxes payées à vos fournisseurs. Pour chaque entrée:</p>
+                    <ul>
+                        <li><strong>Fournisseur</strong> - Nom de la compagnie et son numéro de TPS ou de TVQ</li>
+                        <li><strong>Détails</strong> - Date et montant de la taxe</li>
+                    </ul>
+                    <p>Chaque liste affiche le total payé, utile pour réclamer vos crédits de taxe sur les intrants. Les numéros de TPS et de TVQ de votre entreprise figurent dans sa fiche.</p>
+                </article>
+
+                <article class="guide-article" id="actionnaires">
+                    <h3>👥 Actionnaires</h3>
+                    <p>Dans la fiche de l'entreprise, touchez <strong>Actionnaires</strong>, puis <strong>Ajouter</strong>: prénom, nom et pourcentage de parts. La liste affiche le <strong>total des parts</strong>.</p>
+                </article>
+
+                <article class="guide-article" id="sommaire-financier">
+                    <h3>📈 Sommaire financier</h3>
+                    <p>Choisissez une année ou <strong>Toutes les années</strong>:</p>
+                    <ul>
+                        <li><strong>Sommaire financier</strong> - Revenus totaux, dépenses annuelles et profit net</li>
+                        <li><strong>Après déductions fiscales</strong> - Dépenses déductibles et revenu imposable</li>
+                        <li><strong>Statistiques</strong> - Nombre de revenus et de dépenses, ratio dépenses/revenus (en rouge au-delà de 100&nbsp;%)</li>
+                        <li><strong>Comparatif par année</strong> - Revenus, dépenses et profit de chaque année</li>
+                    </ul>
+                </article>
+
+                <article class="guide-article" id="feuille-depenses">
+                    <h3>📋 Feuille de dépenses</h3>
+                    <p>Choisissez une année ou <strong>Toutes les années</strong>:</p>
+                    <ul>
+                        <li><strong>Sommaire</strong> - Total annuel des dépenses, montant déductible annuel, montant non déductible et nombre de dépenses</li>
+                        <li><strong>Par fréquence</strong> - Montants annualisés pour chaque fréquence</li>
+                        <li><strong>Détail des dépenses</strong> - Chaque dépense avec son montant annualisé et son pourcentage déductible</li>
+                    </ul>
+                </article>
+
+                <article class="guide-article" id="icloud">
+                    <h3>☁️ Synchronisation iCloud et appareils</h3>
+                    <p>MyBusiness fonctionne sur iPhone, iPad et Mac. Vos données sont enregistrées dans votre compte iCloud privé et se synchronisent automatiquement entre vos appareils connectés au même compte Apple. Sans iCloud, l'application fonctionne sur un seul appareil.</p>
+                    <p>Voir aussi la <a href="#confidentialite">politique de confidentialité</a>.</p>
+                </article>
             </div>
         </section>
 
