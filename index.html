@@ -1,151 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MyBusiness - Documentation</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%);
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            border-radius: 24px;
-            padding: 50px 40px;
-            max-width: 480px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .app-icon {
-            width: 120px;
-            height: 120px;
-            border-radius: 24px;
-            margin-bottom: 24px;
-            margin-left: auto;
-            margin-right: auto;
-            object-fit: cover;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: #1e3a5f;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .tagline {
-            color: #4a5568;
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-        }
-
-        .language-prompt {
-            color: #718096;
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-
-        .language-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .lang-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 16px 24px;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            background: white;
-            color: #2d3748;
-            font-size: 1.1rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .lang-btn:hover {
-            border-color: #3d7ab5;
-            background: #f7fafc;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(61, 122, 181, 0.2);
-        }
-
-        .lang-btn .flag {
-            font-size: 1.5rem;
-        }
-
-        .footer {
-            margin-top: 40px;
-            color: #a0aec0;
-            font-size: 0.85rem;
-        }
-
-        /* Bandeau de la suite MyApps */
-        .suite-banner {
-            display: inline-block;
-            margin-bottom: 28px;
-            padding: 8px 16px;
-            border: 1px solid #e2e8f0;
-            border-radius: 999px;
-            color: #718096;
-            font-size: 0.85rem;
-            line-height: 1.5;
-        }
-
-        .suite-banner a {
-            color: inherit;
-            font-weight: 600;
-        }
-    </style>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <p class="suite-banner">MyBusiness fait partie de la suite <a href="https://josbine63.github.io/MyApps-docs/">MyApps</a></p>
-        <img src="app-icon.png" alt="MyBusiness" class="app-icon">
-        <h1>MyBusiness</h1>
-        <p class="tagline">Your business finances, simplified</p>
-
-        <p class="language-prompt">Choose your language / Choisissez votre langue</p>
-
-        <div class="language-buttons">
-            <a href="en/" class="lang-btn" onclick="localStorage.setItem('mybusiness-lang', 'en')">
-                <span class="flag">🇬🇧</span>
-                <span>English</span>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/favicon.png" alt="MyBusiness" class="logo-icon">
+                <span>MyBusiness</span>
             </a>
-            <a href="fr/" class="lang-btn" onclick="localStorage.setItem('mybusiness-lang', 'fr')">
-                <span class="flag">🇫🇷</span>
-                <span>Français</span>
-            </a>
+            <p class="suite-banner">MyBusiness fait partie de la suite <a href="https://josbine63.github.io/MyApps-docs/">MyApps</a></p>
+            <div class="nav-lang">
+                <a href="index.html" class="active">FR</a>
+                <span>|</span>
+                <a href="en/index.html">EN</a>
+            </div>
         </div>
+    </nav>
 
-        <p class="footer">Your preference will be saved for future visits</p>
-    </div>
+    <header class="hero">
+        <div class="hero-content">
+            <img src="images/favicon.png" alt="MyBusiness" class="hero-icon">
+            <h1>MyBusiness</h1>
+            <p class="hero-subtitle">Gérez les finances de votre entreprise en toute simplicité</p>
+            <p class="hero-description">
+                MyBusiness est une application iOS et macOS conçue pour les entrepreneurs et propriétaires de petites entreprises québécois. Elle vous permet de gérer efficacement les finances de vos entreprises, de suivre vos revenus et dépenses, et de préparer vos déclarations fiscales avec le support complet de la TPS et TVQ.
+            </p>
+            <div class="hero-badges">
+                <span class="badge">iOS</span>
+                <span class="badge">macOS</span>
+                <span class="badge">Sync iCloud</span>
+                <span class="badge">Conçu pour le Québec</span>
+            </div>
+        </div>
+    </header>
 
-    <script>
-        // Redirect to saved language preference
-        const savedLang = localStorage.getItem('mybusiness-lang');
-        if (savedLang) {
-            window.location.href = savedLang + '/';
-        }
-    </script>
+    <main>
+        <section id="features" class="section">
+            <div class="container">
+                <h2>Fonctionnalités</h2>
+
+                <div class="features-grid">
+                    <a class="feature-card" href="#entreprises">
+                        <div class="feature-icon">🏢</div>
+                        <h3>Multi-entreprises</h3>
+                        <p>Gérez plusieurs entreprises depuis une seule application avec des données séparées pour chacune.</p>
+                    </a>
+
+                    <a class="feature-card" href="#revenus">
+                        <div class="feature-icon">💰</div>
+                        <h3>Suivi des revenus</h3>
+                        <p>Enregistrez vos revenus par client avec leurs numéros de TPS pour une traçabilité complète.</p>
+                    </a>
+
+                    <a class="feature-card" href="#depenses">
+                        <div class="feature-icon">📊</div>
+                        <h3>Gestion des dépenses</h3>
+                        <p>Catégorisez vos dépenses avec différentes fréquences (quotidien, hebdomadaire, mensuel, annuel).</p>
+                    </a>
+
+                    <a class="feature-card" href="#deductions">
+                        <div class="feature-icon">🧾</div>
+                        <h3>Déductions fiscales</h3>
+                        <p>Définissez le pourcentage déductible de chaque dépense et calculez automatiquement vos déductions.</p>
+                    </a>
+
+                    <a class="feature-card" href="#tps-tvq">
+                        <div class="feature-icon">🍁</div>
+                        <h3>TPS/TVQ</h3>
+                        <p>Gérez vos taxes fédérales (TPS) et provinciales (TVQ) avec suivi des numéros de fournisseurs.</p>
+                    </a>
+
+                    <a class="feature-card" href="#actionnaires">
+                        <div class="feature-icon">👥</div>
+                        <h3>Actionnaires</h3>
+                        <p>Enregistrez les actionnaires de votre entreprise avec leurs pourcentages de propriété.</p>
+                    </a>
+
+                    <a class="feature-card" href="#sommaire-financier">
+                        <div class="feature-icon">📈</div>
+                        <h3>Analyses financières</h3>
+                        <p>Visualisez vos profits, ratios dépenses/revenus et comparez vos performances année par année.</p>
+                    </a>
+
+                    <a class="feature-card" href="#feuille-depenses">
+                        <div class="feature-icon">📋</div>
+                        <h3>Feuille de dépenses</h3>
+                        <p>Générez des rapports détaillés de vos dépenses annualisées et montants déductibles.</p>
+                    </a>
+
+                    <a class="feature-card" href="#icloud">
+                        <div class="feature-icon">☁️</div>
+                        <h3>Synchronisation iCloud</h3>
+                        <p>Vos données se synchronisent automatiquement entre tous vos appareils Apple.</p>
+                    </a>
+
+                    <a class="feature-card" href="#confidentialite">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Données privées</h3>
+                        <p>Toutes vos données restent privées sur votre compte iCloud personnel.</p>
+                    </a>
+
+                    <a class="feature-card" href="#icloud">
+                        <div class="feature-icon">🖥️</div>
+                        <h3>iOS et macOS</h3>
+                        <p>Utilisez l'application sur votre iPhone, iPad ou Mac avec une interface optimisée.</p>
+                    </a>
+
+                    <a class="feature-card" href="#tps-tvq">
+                        <div class="feature-icon">🇨🇦</div>
+                        <h3>Conçu pour le Québec</h3>
+                        <p>Interface en français et support complet du système fiscal québécois.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="guide" class="section section-alt">
+            <div class="container">
+                <h2>Guide d'utilisation</h2>
+
+                <div class="guide-content">
+                    <article class="guide-article" id="getting-started">
+                        <h3>🚀 Premiers pas</h3>
+                        <ol>
+                        <li><strong>Téléchargez l'application</strong> - Installez MyBusiness depuis l'App Store sur votre iPhone, iPad ou Mac.</li>
+                        <li><strong>Créez votre première entreprise</strong> - Appuyez sur "+" pour ajouter une entreprise. Entrez le nom, le numéro d'entreprise, ainsi que vos numéros de TPS et TVQ.</li>
+                        <li><strong>Ajoutez vos actionnaires</strong> - Dans les détails de l'entreprise, accédez à "Actionnaires" et ajoutez les propriétaires avec leurs pourcentages de parts.</li>
+                        <li><strong>Enregistrez vos revenus</strong> - Pour chaque paiement reçu, ajoutez un revenu avec le nom du client, son numéro de TPS et le montant.</li>
+                        <li><strong>Suivez vos dépenses</strong> - Ajoutez vos dépenses en précisant la fréquence (unique, mensuelle, etc.) et le pourcentage déductible pour les impôts.</li>
+                        <li><strong>Consultez vos analyses</strong> - Accédez au "Sommaire financier" pour voir vos profits, ratios et comparaisons annuelles.</li>
+                        </ol>
+                    </article>
+
+                    <article class="guide-article" id="entreprises">
+                        <h3>🏢 Entreprises</h3>
+                        <p>Touchez <strong>+</strong> dans la liste pour ajouter une entreprise: nom, numéro de compagnie, numéro de taxe fédérale (TPS) et numéro de taxe provinciale (TVQ). Le numéro de compagnie sert de clé unique: il ne peut plus être modifié ensuite.</p>
+                        <p>La fiche de l'entreprise affiche ses informations et ses numéros de taxes, puis la section <strong>Finances</strong>: <a href="#revenus">Revenus</a>, <a href="#depenses">Dépenses</a>, <a href="#actionnaires">Actionnaires</a>, <a href="#tps-tvq">TPS et TVQ</a>, <a href="#sommaire-financier">Sommaire financier</a> et <a href="#feuille-depenses">Feuille de dépenses</a>, chacun avec son nombre d'entrées. Le bouton <strong>Modifier</strong> change les informations. Chaque entreprise a ses propres données.</p>
+                    </article>
+
+                    <article class="guide-article" id="revenus">
+                        <h3>💰 Revenus</h3>
+                        <p>Dans la fiche de l'entreprise, touchez <strong>Revenus</strong>, puis <strong>Ajouter</strong>:</p>
+                        <ul>
+                        <li><strong>Client</strong> - Nom de la compagnie et son numéro de TPS</li>
+                        <li><strong>Détails</strong> - Date et montant</li>
+                        </ul>
+                        <p>La liste affiche chaque revenu avec le numéro de TPS du client, et le <strong>total des revenus</strong>.</p>
+                    </article>
+
+                    <article class="guide-article" id="depenses">
+                        <h3>📊 Dépenses</h3>
+                        <p>Dans la fiche de l'entreprise, touchez <strong>Dépenses</strong>, puis <strong>Ajouter</strong>:</p>
+                        <ul>
+                        <li><strong>Détails de la dépense</strong> - Description, montant et date</li>
+                        <li><strong>Récurrence</strong> - Fréquence: une fois, quotidien, hebdomadaire, aux deux semaines, mensuel, trimestriel ou annuel</li>
+                        <li><strong>Déductibilité</strong> - Pourcentage déductible (voir <a href="#deductions">Déductions fiscales</a>)</li>
+                        </ul>
+                        <p>La liste affiche le <strong>total des dépenses</strong> et le <strong>total déductible</strong>. La fréquence sert à calculer le montant annualisé (voir <a href="#frequences">les types de fréquences</a>).</p>
+                    </article>
+
+                    <article class="guide-article" id="frequences">
+                        <h3>🔁 Types de fréquences</h3>
+                        <p>MyBusiness calcule automatiquement le montant annualisé de vos dépenses selon leur fréquence :</p>
+                        <ul><li><strong>Une fois</strong> - Dépense unique</li>
+                        <li><strong>Quotidien</strong> - Multiplié par 365</li>
+                        <li><strong>Hebdomadaire</strong> - Multiplié par 52</li>
+                        <li><strong>Aux 2 semaines</strong> - Multiplié par 26</li>
+                        <li><strong>Mensuel</strong> - Multiplié par 12</li>
+                        <li><strong>Trimestriel</strong> - Multiplié par 4</li>
+                        <li><strong>Annuel</strong> - Montant tel quel</li></ul>
+                    </article>
+
+                    <article class="guide-article" id="deductions">
+                        <h3>🧾 Déductions fiscales</h3>
+                        <p>Chaque dépense a un <strong>pourcentage déductible</strong> (100&nbsp;% par défaut). Le formulaire affiche le <strong>montant déductible</strong> calculé: montant × pourcentage.</p>
+                        <p>Dans le <a href="#sommaire-financier">Sommaire financier</a>, la section <strong>Après déductions fiscales</strong> donne les dépenses déductibles annualisées et le <strong>revenu imposable</strong>.</p>
+                    </article>
+
+                    <article class="guide-article" id="tps-tvq">
+                        <h3>🍁 TPS et TVQ</h3>
+                        <p>Dans la fiche de l'entreprise, <strong>TPS (Fédérale)</strong> et <strong>TVQ (Provinciale)</strong> regroupent les taxes payées à vos fournisseurs. Pour chaque entrée:</p>
+                        <ul>
+                        <li><strong>Fournisseur</strong> - Nom de la compagnie et son numéro de TPS ou de TVQ</li>
+                        <li><strong>Détails</strong> - Date et montant de la taxe</li>
+                        </ul>
+                        <p>Chaque liste affiche le total payé, utile pour réclamer vos crédits de taxe sur les intrants. Les numéros de TPS et de TVQ de votre entreprise figurent dans sa fiche.</p>
+                    </article>
+
+                    <article class="guide-article" id="actionnaires">
+                        <h3>👥 Actionnaires</h3>
+                        <p>Dans la fiche de l'entreprise, touchez <strong>Actionnaires</strong>, puis <strong>Ajouter</strong>: prénom, nom et pourcentage de parts. La liste affiche le <strong>total des parts</strong>.</p>
+                    </article>
+
+                    <article class="guide-article" id="sommaire-financier">
+                        <h3>📈 Sommaire financier</h3>
+                        <p>Choisissez une année ou <strong>Toutes les années</strong>:</p>
+                        <ul>
+                        <li><strong>Sommaire financier</strong> - Revenus totaux, dépenses annuelles et profit net</li>
+                        <li><strong>Après déductions fiscales</strong> - Dépenses déductibles et revenu imposable</li>
+                        <li><strong>Statistiques</strong> - Nombre de revenus et de dépenses, ratio dépenses/revenus (en rouge au-delà de 100&nbsp;%)</li>
+                        <li><strong>Comparatif par année</strong> - Revenus, dépenses et profit de chaque année</li>
+                        </ul>
+                    </article>
+
+                    <article class="guide-article" id="feuille-depenses">
+                        <h3>📋 Feuille de dépenses</h3>
+                        <p>Choisissez une année ou <strong>Toutes les années</strong>:</p>
+                        <ul>
+                        <li><strong>Sommaire</strong> - Total annuel des dépenses, montant déductible annuel, montant non déductible et nombre de dépenses</li>
+                        <li><strong>Par fréquence</strong> - Montants annualisés pour chaque fréquence</li>
+                        <li><strong>Détail des dépenses</strong> - Chaque dépense avec son montant annualisé et son pourcentage déductible</li>
+                        </ul>
+                    </article>
+
+                    <article class="guide-article" id="icloud">
+                        <h3>☁️ Synchronisation iCloud et appareils</h3>
+                        <p>MyBusiness fonctionne sur iPhone, iPad et Mac. Vos données sont enregistrées dans votre compte iCloud privé et se synchronisent automatiquement entre vos appareils connectés au même compte Apple. Sans iCloud, l'application fonctionne sur un seul appareil.</p>
+                        <p>Voir aussi la <a href="#confidentialite">politique de confidentialité</a>.</p>
+                    </article>
+
+                    <article class="guide-article" id="confidentialite">
+                        <h3>🔒 Confidentialité</h3>
+                        <p><strong>Nous ne collectons AUCUNE donnée personnelle</strong></p>
+                        <p>MyBusiness est conçu avec la confidentialité comme priorité. Toutes vos données financières restent sur vos appareils et dans votre compte iCloud privé.</p>
+                        <p><strong>Ce que nous ne faisons PAS :</strong></p>
+                        <ul>
+                        <li>Nous ne collectons aucune information personnelle</li>
+                        <li>Nous n'avons pas accès à vos données financières</li>
+                        <li>Nous n'utilisons aucun outil d'analyse tiers</li>
+                        <li>Nous ne partageons aucune donnée avec des tiers</li>
+                        <li>Nous n'affichons aucune publicité</li>
+                        </ul>
+                        <p><strong>Stockage des données</strong></p>
+                        <p>
+                        Vos données sont stockées localement sur votre appareil et synchronisées via votre compte iCloud personnel.
+                        Apple gère la synchronisation iCloud selon sa propre politique de confidentialité.
+                        </p>
+                    </article>
+
+                    <article class="guide-article" id="support">
+                        <h3>✉️ Support</h3>
+                        <p>Besoin d'aide, une suggestion ou un bogue à signaler? Écrivez-nous.</p>
+                        <ul>
+                        <li>💬 <strong>Assistance</strong> - <a href="mailto:support@josblais.com">support@josblais.com</a></li>
+                        <li>💡 <strong>Suggestions</strong> - <a href="mailto:feedback@josblais.com">feedback@josblais.com</a></li>
+                        <li>🐛 <strong>Signaler un bug</strong> - <a href="mailto:bugs@josblais.com">bugs@josblais.com</a></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <h2>Questions fréquentes</h2>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Combien coûte MyBusiness ?</summary>
+                        <p>MyBusiness est disponible pour un achat unique de 1,99 $ CAD. Aucun abonnement requis.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Mes données sont-elles en sécurité ?</summary>
+                        <p>Oui, toutes vos données sont stockées de manière privée dans votre compte iCloud personnel. Nous n'avons aucun accès à vos informations financières.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Puis-je utiliser l'app sans iCloud ?</summary>
+                        <p>Oui, l'application fonctionne en mode local. Cependant, la synchronisation entre appareils nécessite un compte iCloud.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>L'app fonctionne-t-elle sur Mac ?</summary>
+                        <p>Oui, MyBusiness est disponible sur iOS (iPhone, iPad) et macOS avec une interface adaptée à chaque plateforme.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Comment fonctionnent les déductions fiscales ?</summary>
+                        <p>Pour chaque dépense, vous pouvez définir un pourcentage déductible (0-100%). L'application calcule automatiquement vos montants déductibles et votre revenu imposable.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Puis-je gérer plusieurs entreprises ?</summary>
+                        <p>Oui, vous pouvez créer autant d'entreprises que nécessaire. Chaque entreprise a ses propres revenus, dépenses, actionnaires et données fiscales.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>L'app génère-t-elle des rapports pour l'impôt ?</summary>
+                        <p>L'application fournit un sommaire financier complet et une feuille de dépenses détaillée avec les montants annualisés et déductibles, utiles pour préparer vos déclarations.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Comment fonctionne le suivi TPS/TVQ ?</summary>
+                        <p>Vous pouvez enregistrer les taxes payées à vos fournisseurs (TPS fédérale et TVQ provinciale) avec leurs numéros de taxe pour faciliter vos réclamations de crédits de taxe sur intrants.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>MyBusiness - Gestion financière pour entreprises québécoises</p>
+            <p class="footer-links">
+                <a href="index.html">Français</a> |
+                <a href="en/index.html">English</a>
+            </p>
+        </div>
+    </footer>
 </body>
 </html>
